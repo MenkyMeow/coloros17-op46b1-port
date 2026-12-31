@@ -1,0 +1,30 @@
+=== SIZE GATE ===
+PASS system.img 4587298816 <= 5050000000
+PASS vendor_v6.img 264433664 <= 1996488704
+PASS odm_v6.img 13201408 <= 268435456
+PASS boot_v6.img 67108864 <= 67108864
+PASS vbmeta_v6.img 65536 <= 65536
+=== HWC COMPOSER MD5 ===
+f2c9a2bcafb2405dcca3508da7453a44  /mnt/build/cos17_prep/v6/ven_root/bin/hw/vendor.qti.hardware.display.composer-service
+PASS HWC_MD5
+=== vendor.usb.use_gadget_hal=1 ===
+PASS gadget_hal=1
+=== debug ADB (RC build) ===
+PASS debug_adb
+=== skiavk ===
+PASS skiavk
+=== forbidden low_ram ===
+PASS no_low_ram
+=== preserved redline components ===
+KEEP_OK system_ext/app/Athena/Athena.apk
+KEEP_OK system_ext/app/Stk/Stk.apk
+KEEP_OK system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+KEEP_OK product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk
+KEEP_OK system_ext/op46b1_port/halshims.jar
+KEEP_OK system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk
+KEEP_OK product/etc/init/zz_op46b1_port.rc
+KEEP_OK product/etc/init/zz_op46b1_tune.rc
+=== AVB check ===
+boot_digest=37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e vbmeta_boot_digest=37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e
+PASS AVB_MATCH
+V6_M2_FINAL_CHECKS_DONE

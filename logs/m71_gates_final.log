@@ -1,0 +1,66 @@
+=== Gate 1: fsck.erofs (avium 1.7.1 + host 1.8.3 + 1.9.4) re-verify on final images ===
+PASS fsck_avium171 system.img
+PASS fsck_host183 system.img
+PASS fsck_194 system.img
+PASS fsck_avium171 vendor_v6.img
+PASS fsck_host183 vendor_v6.img
+PASS fsck_194 vendor_v6.img
+PASS fsck_avium171 odm_v6.img
+PASS fsck_host183 odm_v6.img
+PASS fsck_194 odm_v6.img
+=== Mount read-only for Gates 2-6 ===
+=== Gate 2: SELinux xattr completeness (M7 checklist + full walk non-symlink MISSING=0) ===
+XATTR_TOTAL 17528 MISSING 0 (plus symlinks: total=721, own_xattr_missing=0)
+XATTR_MISSING=0 (both M7 checklist and full non-symlink walk)
+-rw-r--r--. 1 root root u:object_r:system_file:s0            1440 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/ms/my_product/etc/extension/config_product_com.android.providers.settings.xml
+-rw-r--r--. 1 root root u:object_r:system_file:s0         1767933 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/etc/selinux/system_ext_sepolicy.cil
+-rw-r--r--. 1 root root u:object_r:system_file:s0           32070 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/op46b1_port/halshims.jar
+-rw-r--r--. 1 root root u:object_r:system_file:s0           24990 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0 1375440 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/mv/etc/selinux/vendor_sepolicy.cil
+-rw-r--r--. 1 root root u:object_r:vendor_file:s0          346720 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m71/mv/lib64/nfc_nci_nxp_snxxx.so
+=== Mounted-image file SHA-256 comparison vs staged / signed artifacts ===
+7fef157e09ad939dbf68c0ff6ae21d3e72c19c79d525cabda17be913ec4bf8cd  /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/op46b1_port/halshims.jar
+a6a98d764af07e13d055db05ae2be3ee3283b732628262693a12e43b369e9320  /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk
+2272b627618107784c2227e474f6a87b89f037050e442f839215d757d94e79ce  /mnt/build/cos17_prep/work/v6_gate_m71/mv/lib64/nfc_nci_nxp_snxxx.so
+27e9aeafd87ff376ff536852e902dbf04a4968bbaf3c7a42743240b48e82e001  /mnt/build/cos17_prep/work/v6_gate_m71/ms/my_product/etc/extension/config_product_com.android.providers.settings.xml
+a27fb18f12b92e4b6556b85b4a37ea06e809ea59ea37073941ae544d208b1b0d  /mnt/build/cos17_prep/work/v6_gate_m71/ms/system_ext/etc/selinux/system_ext_sepolicy.cil
+5eefc0220bd81ed36c20c48b9608fb102c88021f90e286e655707d44c9ed4470  /mnt/build/cos17_prep/work/v6_gate_m71/mv/etc/selinux/vendor_sepolicy.cil
+MOUNTED_FILE_SHA_MATCH_OK (all 6 match)
+=== Verify HWC MD5 & props & rc in mounted images ===
+HWC_MD5=f2c9a2bcafb2405dcca3508da7453a44
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/system/build.prop:ro.adb.secure=1
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/system/build.prop:ro.debuggable=0
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/system/build.prop:persist.sys.usb.config=mtp
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/product/etc/build.prop:ro.adb.secure=1
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/product/etc/build.prop:ro.debuggable=0
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/product/etc/build.prop:persist.sys.usb.config=mtp
+/mnt/build/cos17_prep/work/v6_gate_m71/ms/my_product/build.prop:persist.sys.usb.config=mtp
+persist.sys.oplus.anim_level=1
+debug.systemui.gaussblur_level=-1
+ro.oplus.gaussianlevel=1
+ro.oplus.animationlevel=1
+    restorecon /data/misc/op46b1_port /data/misc/op46b1_port/fod_state /data/misc/op46b1_port/cryptoeng
+    write /proc/sys/vm/min_free_kbytes 24576
+    setprop debug.systemui.gaussblur_level -1
+    setprop persist.sys.oplus.anim_level 1
+    exec /system/bin/setenforce 1
+FAKE_HBM_WRITES_ABSENT_OK
+    <component-override package="com.oplus.engineermode">
+        <component class="com.oplus.engineermode.command.EngineerModeOrderReceiver" enabled="false" />
+    </component-override>
+</config>
+=== Gate 3: STRICT secilc -m -c 31 -M true (NO -N, with mapping/202604.cil) ===
+PLAT_POLICY_VERS=202604
+SECILC_STRICT_NO_N_OK policy=1130301 bytes
+=== Gate 4: property_info_checker ===
+PROPINFO_OK (RC=0)
+=== Gate 5: checkvintf --check-compat --kernel 5.10.225 ===
+CHECKVINTF_RC=0
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[INFO] Get modified time '/mnt/build/cos17_prep/work/v6_gate_m71/ap/apex-info-list.xml': NAME_NOT_FOUND
+COMPATIBLE
+=== Gate 6: check_perm_defs_gate.py ===
+PERM_SCAN files=222 unique_defs=35 parse_errors=0 orphans=0 duplicates=0
+PERM_DEFS_GATE_PASS
+=== ALL_M71_REPACK_GATES_DONE (6/6 PASS) ===
+Thu Dec 31 05:06:47 UTC 2026

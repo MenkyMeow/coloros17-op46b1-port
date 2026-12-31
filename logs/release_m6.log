@@ -1,0 +1,73 @@
+=== Disk check before release ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc        503G  442G   36G  93% /mnt/build
+=== img2simg system.img ===
+=== Copy images & platform-tools ===
+=== Generate GBK+CRLF 一键刷机.bat & README.txt (V6-M6-RC) ===
+[GBK+CRLF OK] 一键刷机.bat: 3845 bytes
+[GBK+CRLF OK] README.txt: 2282 bytes
+=== Validate 一键刷机.bat contains ZERO forbidden fastboot commands ===
+BAT_SAFETY_CHECK_PASS
+=== Inner SHA256SUMS.txt ===
+=== Create 7z split archive (1400m/vol) ===
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive:
+1 folder, 13 files, 5033339610 bytes (4801 MiB)
+
+Creating archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m6_rc/cos17_op46b1_v6_m6_rc_fastboot_f56.7z
+
+Add new data to archive: 1 folder, 13 files, 5033339610 bytes (4801 MiB)
+
+
+Files read from disk: 13
+Archive size: 4192899488 bytes (3999 MiB)
+Volumes: 3
+Everything is Ok
+=== 7z test archive ===
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive for archives:
+1 file, 1468006400 bytes (1400 MiB)
+
+Testing archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m6_rc/cos17_op46b1_v6_m6_rc_fastboot_f56.7z.001
+--
+Path = /mnt/build/cos17_prep/stage6_v6_out/release_v6_m6_rc/cos17_op46b1_v6_m6_rc_fastboot_f56.7z.001
+Type = Split
+Physical Size = 1468006400
+Volumes = 3
+Total Physical Size = 4192899488
+----
+Path = cos17_op46b1_v6_m6_rc_fastboot_f56.7z
+Size = 4192899488
+--
+Path = cos17_op46b1_v6_m6_rc_fastboot_f56.7z
+Type = 7z
+Physical Size = 4192899488
+Headers Size = 519
+Method = LZMA2:22 BCJ
+Solid = +
+Blocks = 4
+
+Everything is Ok
+
+Folders: 1
+Files: 13
+Size:       5033339610
+Compressed: 4192899488
+=== Outer SHA256SUMS.txt & cleanup staging ===
+total 4.0G
+-rw-rw-r-- 1 azureuser azureuser  324 Dec 30 04:08 SHA256SUMS.txt
+-rw-rw-r-- 1 azureuser azureuser 1.4G Dec 30 04:07 cos17_op46b1_v6_m6_rc_fastboot_f56.7z.001
+-rw-rw-r-- 1 azureuser azureuser 1.4G Dec 30 04:04 cos17_op46b1_v6_m6_rc_fastboot_f56.7z.002
+-rw-rw-r-- 1 azureuser azureuser 1.2G Dec 30 04:07 cos17_op46b1_v6_m6_rc_fastboot_f56.7z.003
+546766c115ce4f986754b293f1ec8063d2998d538b0470aa41eeb1c1fb6d681e  cos17_op46b1_v6_m6_rc_fastboot_f56.7z.001
+f3760450c04d5434167dffd39517f4533fdcb7d430c745192cc5dc770c1ea7cf  cos17_op46b1_v6_m6_rc_fastboot_f56.7z.002
+a6f797850bda42a45b9c823f423b8d320bf9918132ab33e556279a34eaaf17f0  cos17_op46b1_v6_m6_rc_fastboot_f56.7z.003
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc        503G  446G   32G  94% /mnt/build
+=== RELEASE_M6_DONE ===

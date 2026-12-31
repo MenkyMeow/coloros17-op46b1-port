@@ -1,0 +1,38 @@
+=== [1] inputs ===
+-rw-r--r-- 1 azureuser azureuser   13201408 Dec 28 06:05 /mnt/build/cos17_prep/stage6_v6_out/images/odm_v6.img
+-rw-r--r-- 1 root      root      4587298816 Dec 28 17:59 /mnt/build/cos17_prep/stage6_v6_out/images/system.img
+-rw-r--r-- 1 root      root       264433664 Dec 28 18:00 /mnt/build/cos17_prep/stage6_v6_out/images/vendor_v6.img
+-rw-rw-r-- 1 azureuser azureuser   67108864 Dec 28 17:46 /mnt/build/cos17_prep/stage6_v6_out/m1_gnu/boot_m1_gnu.img
+-rw-rw-r-- 1 azureuser azureuser      65536 Dec 28 17:46 /mnt/build/cos17_prep/stage6_v6_out/m1_gnu/vbmeta_m1_gnu.img
+=== [2] sparse system.img (img2simg) ===
+sparse_magic=0xed26ff3a
+=== [3] 一键刷机.bat + README ===
+126c26f1ca1bc4833557ef47409ae5958d9663b21f0f68a7d2be5b53a2267713  system.img
+3bbd830b237fc15369e9e82f2306fba3f569e9b236e1141ba8aeca6dc2f2a0a2  vendor_v6.img
+3886f29be4ff63554d86d50e83cdcf9b0e12d3b6744e01b7b1f27a845f56c79d  odm_v6.img
+b67e93294b08fbb059b332b70409af96b61f98f8571d7e7028bbb8fd1a65f110  boot_m1_gnu.img
+28af5e3c8d1f0608854e28a587bd03bad671e06be1d885fe1030160e848889d3  vbmeta_m1_gnu.img
+44218e7f0f5052274011237e6cadca788c2ae99d5f2045750478ce0c600f3aa3  一键刷机.bat
+5fe0f855c0e8d1583bb6d9f5042067222791b1a2a4591ae12f327009de6ea9eb  README.txt
+=== [4] 7z split (~1400m per volume, fast LZMA2) ===
+=== [5] minimal m1_gnu boot+vbmeta zip ===
+=== [6] release SHA256SUMS ===
+/mnt/build/cos17_prep/stage6_v6_out/m1_gnu:
+total 89496
+drwxrwxr-x 2 azureuser azureuser     4096 Dec 28 18:09 .
+drwxr-xr-x 9 azureuser azureuser     4096 Dec 28 18:00 ..
+-rw-rw-r-- 1 azureuser azureuser 67108864 Dec 28 17:46 boot_m1_gnu.img
+-rw-rw-r-- 1 azureuser azureuser 67175064 Dec 28 18:09 cos17_op46b1_v6_m2_rc_m1gnu_boot_vbmeta.zip
+-rw-rw-r-- 1 azureuser azureuser      884 Dec 28 18:09 SHA256SUMS_release.txt
+-rw-rw-r-- 1 azureuser azureuser      166 Dec 28 17:46 SHA256SUMS.txt
+-rw-rw-r-- 1 azureuser azureuser    65536 Dec 28 17:46 vbmeta_m1_gnu.img
+
+/mnt/build/cos17_prep/stage6_v6_out/release_v6_m2_rc:
+total 4022904
+drwxrwxr-x 2 azureuser azureuser       4096 Dec 28 18:09 .
+drwxr-xr-x 9 azureuser azureuser       4096 Dec 28 18:00 ..
+-rw-rw-r-- 1 azureuser azureuser 1468006400 Dec 28 18:09 cos17_op46b1_v6_m2_rc_fastboot_f56.7z.001
+-rw-rw-r-- 1 azureuser azureuser 1468006400 Dec 28 18:07 cos17_op46b1_v6_m2_rc_fastboot_f56.7z.002
+-rw-rw-r-- 1 azureuser azureuser 1183415513 Dec 28 18:09 cos17_op46b1_v6_m2_rc_fastboot_f56.7z.003
+-rw-rw-r-- 1 azureuser azureuser        884 Dec 28 18:09 SHA256SUMS.txt
+V6_M2_RELEASE_PACK_DONE

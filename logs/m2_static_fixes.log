@@ -1,0 +1,45 @@
+UPDATED: /mnt/build/cos17_prep/v6/sys_root/my_stock/etc/extension/sys_mm_swap_config.xml
+UPDATED: /mnt/build/cos17_prep/v6/sys_root/my_product/etc/extension/com.oplus.oplus-feature.xml removed 9 AON feature lines
+  - <oplus-feature name="oplus.software.aon_distance_detection_enable"/>
+  - <oplus-feature name="oplus.software.aon_phone_camera_gesture_recognition"/>
+  - <oplus-feature name="oplus.software.aon_phone_enable"/>
+  - <oplus-feature name="oplus.software.aon_phone_mute"/>
+  - <oplus-feature name="oplus.software.aon_pose_detection_enable"/>
+  - <oplus-feature name="oplus.hardware.aon_enable"/>
+  - <oplus-feature name="oplus.software.aon_enable"/>
+  - <oplus-feature name="oplus.software.aon_pay_qrcode_enable"/>
+  - <oplus-feature name="oplus.software.aon_sensorhub_enable"/>
+UPDATED: /mnt/build/cos17_prep/v6/sys_root/system/etc/vintf/compatibility_matrix.device.xml removed vendor.qti.gnss/ILocAidlGnss hal block
+UPDATED: /mnt/build/cos17_prep/v6/ven_root/etc/init/hw/init.qcom.rc removed loc_launcher service
+REMOVED overlays: 24
+  - SystemUIFingerprintRes_17_0_New_FY_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_FY_Press.apk
+  - SystemUIFingerprintRes_17_0_New_HY_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_HY_Press.apk
+  - SystemUIFingerprintRes_17_0_New_Halo_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_Halo_Press.apk
+  - SystemUIFingerprintRes_17_0_New_JD_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_JD_Press.apk
+  - SystemUIFingerprintRes_17_0_New_JJ_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_LY_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_LY_Press.apk
+  - SystemUIFingerprintRes_17_0_New_MelodicStream_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_MelodicStream_Press.apk
+  - SystemUIFingerprintRes_17_0_New_NONE_Press.apk
+  - SystemUIFingerprintRes_17_0_New_QY_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_QY_Press.apk
+  - SystemUIFingerprintRes_17_0_New_SW_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_SW_Press.apk
+  - SystemUIFingerprintRes_17_0_New_XW_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_XW_Press.apk
+  - SystemUIFingerprintRes_17_0_New_ZF_Icon.apk
+  - SystemUIFingerprintRes_17_0_New_ZF_Press.apk
+  - com.android.SystemUIResOverlay.23821.apk
+  - oplus_framework_res_rro_oneplus.apk
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/default/default_wallpaper.webp 4144776
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/default/default_wallpaper_lock.webp 4144776
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/common/product_wallpaper1.webp 4144776
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/common/product_wallpaper2.webp 3746078
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/common/product_wallpaper3.webp 4239996
+WALLPAPER: /mnt/build/cos17_prep/v6/sys_root/my_product/media/wallpapers/common/product_wallpaper4.webp 3248926
+STATIC_FIXES_DONE

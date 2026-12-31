@@ -1,0 +1,80 @@
+=== START 2026-12-29T08:25:48+00:00 ===
+=== path check ===
+/mnt/build/avium17/prebuilts/clang/host/linux-x86/clang-r596125/bin/clang
+Android (15071444, +pgo, +bolt, +lto, +mlgo, based on r596125) clang version 22.0.2 (https://android.googlesource.com/toolchain/llvm-project de03d430485c884861198b25459851f429cbdbad)
+=== olddefconfig ===
+CONFIG_LTO_CLANG=y
+CONFIG_NET_SCH_FQ_CODEL=y
+CONFIG_VSOCKETS=y
+CONFIG_VSOCKETS_DIAG=y
+CONFIG_ZRAM=y
+CONFIG_KSU=y
+CONFIG_PSTORE_CONSOLE=y
+CONFIG_PSTORE_PMSG=y
+CONFIG_PSTORE_RAM=y
+CONFIG_CRYPTO_ZSTD=y
+=== build Image.gz + dtbs (-j4) ===
+KW_M1GNU_BUILD_OK
+-rwxrwxr-x 1 azureuser azureuser  53868568 Dec 29 08:32 /mnt/build/cos17_prep/v6/kernel_work/out/arch/arm64/boot/Image
+-rw-rw-r-- 1 azureuser azureuser  22584056 Dec 29 08:33 /mnt/build/cos17_prep/v6/kernel_work/out/arch/arm64/boot/Image.gz
+-rwxrwxr-x 1 azureuser azureuser 683833608 Dec 29 08:32 /mnt/build/cos17_prep/v6/kernel_work/out/vmlinux
+-rw-rw-r-- 1 azureuser azureuser 333838 Dec 29 08:26 /mnt/build/cos17_prep/v6/kernel_work/out/arch/arm64/boot/dts/qcom/sdm710-OP46B1.dtb
+occurrences of release literal: ['0x25b1031', '0x26ffc4d', '0x2731d8f', '0x285cc6c', '0x2867748', '0x2fde10e']
+expected init_uts_ns.release offset: 0x2fde10e
+zero-padded candidates: ['0x2fde10e']
+patched init_uts_ns.release -> 5.10.225-cip137-st21-perf-g85cf8d6b4972-dirty
+remaining 4.19.325 release occurrences: 5 5.10.225 occurrences: 1
+new Image.gz size: 22573505
+Image sha256: 8026a8c8b53caaa67f106b9befbb4403331b86235f83d7b05207df47a2266884
+Image.gz sha256: 9482ae9919a7433b4a10cb2fa21f40821e01239d02df1dbe0ea949410e39a565
+KW_FINISH_M1_DONE
+=== gate 1: .o.cmd toolchain triple ===
+EFFECTIVE_TRIPLE .sys.o.cmd => --target=aarch64-linux-gnu
+EFFECTIVE_TRIPLE .msm-poweroff.o.cmd => --target=aarch64-linux-gnu
+=== gate 2: vmlinux size & image_size ===
+-rwxrwxr-x 1 azureuser azureuser 683833608 Dec 29 08:32 /mnt/build/cos17_prep/v6/kernel_work/out/vmlinux
+vmlinux_bytes=683833608
+image_size=0x3d2f000
+=== unpack boot_v5 ramdisk baseline ===
+=== gate 3: ramoops with no-map in new dtb & final boot dtb ===
+15097:		ramoops@b7e00000 {
+15098-			compatible = "ramoops";
+15099-			no-map;
+15100-			reg = <0x00 0xb7e00000 0x00 0x400000>;
+15101-			record-size = <0x40000>;
+15102-			console-size = <0x40000>;
+15103-			ftrace-size = <0x40000>;
+15104-			pmsg-size = <0x200000>;
+15105-		};
+=== verify: unpack final boot & dtc ramoops ===
+kernel_size: 22573505
+ramdisk size: 1457206
+os version: 17.0.0
+boot image header version: 2
+command line args: androidboot.configfs=true androidboot.console=0 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 ehci-hcd.park=3 kpti=off loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 printk.devkmsg=on service_locator.enable=1 androidboot.init_fatal_reboot_target=recovery androidboot.selinux=permissive
+additional command line args: 
+dtb size: 333838
+15097:		ramoops@b7e00000 {
+15098-			compatible = "ramoops";
+15099-			no-map;
+15100-			reg = <0x00 0xb7e00000 0x00 0x400000>;
+15101-			record-size = <0x40000>;
+15102-			console-size = <0x40000>;
+15103-			ftrace-size = <0x40000>;
+15104-			pmsg-size = <0x200000>;
+15105-		};
+FINAL_BOOT_DTB_RAMOOPS_NOMAP=yes
+=== gate 4: AVB digest match ===
+boot_digest=fb584f234e6097b1e44711f61d54f56514cfa97d904e4e52c38c313b6861a879 vbmeta_boot_digest=fb584f234e6097b1e44711f61d54f56514cfa97d904e4e52c38c313b6861a879
+AVB_BOOT_VBMETA_MATCH=yes
+=== install outputs to stage6_v6_out/m3_boot_vbmeta and images/ ===
+6431b31970278afb0333b3c32248e91716fde6b45998b805cbef040592252745  boot_m3.img
+e8977997b82305823dc737772b90fcb8bb007e47c61905a0f91b38e610e643ae  vbmeta_m3.img
+total 23888
+drwxrwxr-x  2 azureuser azureuser     4096 Dec 29 08:33 .
+drwxr-xr-x 10 azureuser azureuser     4096 Dec 29 08:33 ..
+-rw-rw-r--  1 azureuser azureuser      158 Dec 29 08:33 SHA256SUMS.txt
+-rw-rw-r--  1 azureuser azureuser 67108864 Dec 29 08:33 boot_m3.img
+-rw-rw-r--  1 azureuser azureuser    65536 Dec 29 08:33 vbmeta_m3.img
+KW_M3GNU_BOOT_DONE
+=== ALL_M3_KERNEL_GATES_PASS 2026-12-29T08:33:06+00:00 ===

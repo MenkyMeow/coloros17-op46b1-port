@@ -1,0 +1,23 @@
+No errors detected in compressed data of /mnt/build/cos17_prep/stage6_v6_out/packages/cos17_op46b1_stage6_v6_part1_system_a.zip.
+No errors detected in compressed data of /mnt/build/cos17_prep/stage6_v6_out/packages/cos17_op46b1_stage6_v6_part2_system_b.zip.
+No errors detected in compressed data of /mnt/build/cos17_prep/stage6_v6_out/packages/cos17_op46b1_stage6_v6_part3_system_c.zip.
+=== VERIFY RAW EROFS IMAGES ===
+  RAW EROFS OK: system.img (4587298816 B)
+  RAW EROFS OK: vendor_v6.img (264433664 B)
+=== SPLIT system.img (4587298816 B) INTO 32 MiB CHUNKS ===
+Total chunks=137, parts=3: [46, 46, 45]
+    unzip -p OK: images/system.part.045 (33554432 B, sha256=7f9cd1f2f8ee...)
+  SIGNED & VERIFIED: cos17_op46b1_stage6_v6_part1_system_a.zip (1543522668 B, 1472.02 MiB, sha256=feeb42507bf87a6b...)
+    unzip -p OK: images/system.part.091 (33554432 B, sha256=95e6f8b2d21b...)
+  SIGNED & VERIFIED: cos17_op46b1_stage6_v6_part2_system_b.zip (1543522705 B, 1472.02 MiB, sha256=330c7ccbc26da5ae...)
+    unzip -p OK: images/system.part.136 (23896064 B, sha256=646df7d0185f...)
+  SIGNED & VERIFIED: cos17_op46b1_stage6_v6_part3_system_c.zip (1500309676 B, 1430.81 MiB, sha256=8712d9100f7a1ec8...)
+  PACKED: cos17_op46b1_stage6_v6_vendor_boot_vbmeta.zip (344810311 B)
+  PACKED: cos17_op46b1_stage6_v6_extras_root_fastboot.zip (82597457 B)
+=== UPLOADING ALL 5 V5 DELIVERABLES TO GOFILE ===
+  UPLOADED: cos17_op46b1_stage6_v6_part1_system_a.zip (1543522668 B) -> https://gofile.io/d/h9lR87ln
+  UPLOADED: cos17_op46b1_stage6_v6_part2_system_b.zip (1543522705 B) -> https://gofile.io/d/h9lR87ln
+  UPLOADED: cos17_op46b1_stage6_v6_part3_system_c.zip (1500309676 B) -> https://gofile.io/d/h9lR87ln
+  UPLOADED: cos17_op46b1_stage6_v6_vendor_boot_vbmeta.zip (344810311 B) -> https://gofile.io/d/h9lR87ln
+  UPLOADED: cos17_op46b1_stage6_v6_extras_root_fastboot.zip (82597457 B) -> https://gofile.io/d/h9lR87ln
+GoFile result: {"server": "cold-na-phx-8", "downloadPage": "https://gofile.io/d/h9lR87ln", "files": [{"file": "cos17_op46b1_stage6_v6_part1_system_a.zip", "ok": true, "size": 1543522668, "sha256": "feeb42507bf87a6b5f7d164540f4a29828941e5c58af523ddb71704eeb468d35"}, {"file": "cos17_op46b1_stage6_v6_part2_system_b.zip", "ok": true, "size": 1543522705, "sha256": "330c7ccbc26da5aec1465f7a11621f640d15d8ae305ba4a2dc2c57c73c45f133"}, {"file": "cos17_op46b1_stage6_v6_part3_system_c.zip", "ok": true, "size": 1500309676, "sha256": "8712d9100f7a1ec8717037d89ee1cb371f90ba18d9e7e225e9eb2e2d69ded82d"}, {"file": "cos17_op46b1_stage6_v6_vendor_boot_vbmeta.zip", "ok": true, "size": 344810311, "sha256": "71bc7c5326499b5671c4bd5e9420c063b6ee6200a7832ddb3634d36af6840c69"}, {"file": "cos17_op46b1_stage6_v6_extras_root_fastboot.zip", "ok": true, "size": 82597457, "sha256": "c4bd469e0dc8054901ad45dfad96624cb03b2bfa26341dfc4fe3dced35398960"}]}

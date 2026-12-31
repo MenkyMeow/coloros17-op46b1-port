@@ -1,0 +1,116 @@
+=== [REPACK] Starting v6_repack_m6_gates.sh at Wed Dec 30 03:40:34 UTC 2026 ===
+=== [1] mkfs.erofs system.img & vendor_v6.img ===
+Wed Dec 30 03:40:34 UTC 2026
+system.img built: 4610338816 bytes
+vendor_v6.img built: 264302592 bytes
+=== [2] Gate 1: fsck.erofs (host + avium17) ===
+PASS fsck_sys_avium
+PASS fsck_ven_avium
+PASS fsck_odm_avium
+PASS fsck_sys_host
+PASS fsck_ven_host
+PASS fsck_odm_host
+=== [3] Mount read-only for Gates 2-6 ===
+=== [4] Gate 2: SELinux xattr completeness ===
+XATTR_MISSING=0
+=== [5] Gate 3: secilc -c 31 ===
+Re-declaration of typeattribute system_and_vendor_property_type
+Previous declaration of typeattribute at /mnt/build/cos17_prep/work/v6_gate/ms/system/etc/selinux/plat_sepolicy.cil:86183
+Bad typeattribute declaration at /mnt/build/cos17_prep/work/v6_gate/ms/system/etc/selinux/plat_sepolicy.cil:86183
+Failed to build AST
+Failed to compile cildb: -1
+=== [6] Gate 4: property_info_checker ===
+libsepol.policydb_read: policydb magic number 0x6e696c23 does not match expected magic number 0xf97cff8c or 0xf97cff8d
+Could not read policy file into policy db.
+=== [7] Gate 5: checkvintf --kernel 5.10.225 ===
+[31mERROR: Invalid --kernel[0m
+[31m/mnt/build/avium17/out/host/linux-x86/bin/checkvintf: check VINTF metadata.
+    Modes:
+        --dump-file-list: Dump a list of directories / files on device
+                that is required to be used by --check-compat.
+        -c, --check-compat: check compatibility for files under the root
+                directory specified by --root-dir.
+        --check-one: check consistency of VINTF metadata for a single partition.
+
+    Options:
+        --rootdir=<dir>: specify root directory for all metadata. Same as 
+                --dirmap /:<dir>
+        -D, --property <key>=<value>: specify sysprops.
+        --dirmap </system:/dir/to/system> [--dirmap </vendor:/dir/to/vendor>[...]]
+                Map partitions to directories. Cannot be specified with --rootdir.        --kernel <version:path/to/config>
+                Use the given kernel version and config to check. If
+                unspecified, kernel requirements are skipped.
+                The first half, version, can be just x.y.z, or a file 
+                containing the full kernel release string x.y.z-something.
+        --help: show this message.
+
+    Example:
+        # Get the list of required files.
+        /mnt/build/avium17/out/host/linux-x86/bin/checkvintf --dump-file-list > /tmp/files.txt
+        # Pull from ADB, or use your own command to extract files from images
+        ROOTDIR=/tmp/device/
+        cat /tmp/files.txt | xargs -I{} bash -c "mkdir -p $ROOTDIR`dirname {}` && adb pull {} $ROOTDIR{}"
+        # Check compatibility.
+        /mnt/build/avium17/out/host/linux-x86/bin/checkvintf --check-compat --rootdir=$ROOTDIR \
+            --property ro.product.first_api_level=`adb shell getprop ro.product.first_api_level` \
+            --property ro.boot.product.hardware.sku=`adb shell getprop ro.boot.product.hardware.sku`[0m
+=== [8] Gate 6: check_perm_defs_gate.py ===
+PERM_SCAN files=222 unique_defs=35 parse_errors=0 orphans=0 duplicates=0
+PERM_DEFS_GATE_PASS
+=== ALL_REPACK_GATES_DONE ===
+Wed Dec 30 03:52:51 UTC 2026
+=== [STATIC CHECKS] Starting v6_m6_final_checks.sh at Wed Dec 30 03:52:51 UTC 2026 ===
+=== V6-M6-RC Static Verification on Loop-Mounted Final Images ===
+  [PASS] A1 libimsmedia_jni.so matches Avium17 (e9bbcaf06bd37e0d6091c41ff6d02eb5)
+  [PASS] A2/A3 PhoneManager.apk unmodified donor (80ba2979f60a6c07db1a548107256a91)
+  [PASS] A3 super_computing_config.json removed
+  [PASS] B1b 22 ColorOS 17 fingerprint overlays present
+  [PASS] B1 iconnumber=1 in my_product/build.prop
+  [PASS] B1 iconnumber=1 in my_manifest/build.prop
+  [PASS] B2 Op46b1SystemUIOverlay maps transparent corners + Aperture strings
+  [PASS] C libqcodec2_v4l2codec.so matches patched build (effd74dad85d571173dd7f5465b1541d)
+  [PASS] C lib64/libgrallocutils.so matches patched build
+  [PASS] C lib/libgrallocutils.so matches patched build
+  [PASS] C vendor.display.disable_rotator_ubwc=1
+  [PASS] C vendor.gralloc.disable_ubwc=0 (UI UBWC ON)
+  [PASS] C has_wide_color_display=false
+  [PASS] C use_color_management=false
+  [PASS] D1 system_ext.brand=oppo
+  [PASS] D1 zero OnePlus/OP5D0DL1 in my_manifest & my_stock build.prop
+  [PASS] D1 zero hardcoded ro.oplus.ram/rom.size (dynamic SKU)
+  [PASS] D3 op46b1_component_overrides.xml present
+  [PASS] D2 OTA.apk present (About Phone ColorOS 17 logo)
+  [PASS] D2/D3 component-overrides valid XML (SystemUI + com.oplus.ota)
+  [PASS] D4 zero 5G/AfterSale/Warranty XML features
+  [PASS] service.sh abolished
+  [PASS] early.sh abolished
+  [PASS] OplusCamera removed
+  [PASS] Aperture present
+  [PASS] KeKeMarket preserved
+  [PASS] HWC Composer MD5=f2c9a2bcafb2405dcca3508da7453a44
+  [PASS] vendor.usb.use_gadget_hal=1
+  [PASS] debug.hwui.renderer=skiavk
+  [PASS] anim_level=3
+  [PASS] gaussianlevel=3
+  [PASS] light_animator preserved
+  [PASS] DPI=480
+  [PASS] ro.vulkan.layers.oem empty
+  [PASS] RC debug ADB ro.adb.secure=0
+  [PASS] RC debug ADB ro.debuggable=1
+  [PASS] Ringtones present (79 ogg files)
+  [PASS] boot_m5.img SHA-256 unchanged
+  [PASS] vbmeta_m5.img SHA-256 unchanged
+  [PASS] KEEP_OK ms/system_ext/app/Athena/Athena.apk
+  [PASS] KEEP_OK ms/system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+  [PASS] KEEP_OK ms/system_ext/priv-app/ims/ims.apk
+  [PASS] KEEP_OK ms/system_ext/app/Stk/Stk.apk
+  [PASS] KEEP_OK ms/product/overlay/DisplayCutoutEmulationWaterfall
+  [PASS] pruned com.mobiletools.systemhelper
+  [PASS] pruned com.coloros.regservice
+  [PASS] pruned com.oppo.ctautoregist
+  [PASS] pruned com.redteamobile.roaming
+PERM_SCAN files=222 unique_defs=35 parse_errors=0 orphans=0 duplicates=0
+PERM_DEFS_GATE_PASS
+  [PASS] Gate 6 PERM_DEFS_GATE_PASS
+=== M6_STATIC_CHECKS_FAIL=0 ===
+=== [ALL_DONE] Wed Dec 30 03:52:52 UTC 2026 ===

@@ -1,0 +1,35 @@
+=== [1] Rebuild vendor_v6.img with fixed vendor_sepolicy.cil ===
+Wed Dec 30 14:34:53 UTC 2026
+vendor_v6.img built: 264302592 bytes
+=== Gate 1: fsck.erofs ===
+PASS fsck_sys_avium
+PASS fsck_ven_avium
+PASS fsck_odm_avium
+PASS fsck_sys_host
+PASS fsck_ven_host
+PASS fsck_odm_host
+=== Mount read-only for Gates 2-6 ===
+=== Gate 2: SELinux xattr completeness (MISSING must be 0) ===
+XATTR_MISSING=0
+-rw-r--r--. 1 root root u:object_r:vendor_file:s0           2915488 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m7/mo/lib64/libgf_hal_G2.so
+-rw-r--r--. 1 root root u:object_r:system_file:s0             16777 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m7/ms/product/app/MotorFallGuard/MotorFallGuard.apk
+-rw-r--r--. 1 root root u:object_r:system_file:s0              3145 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m7/ms/system_ext/op46b1_port/fod_spot.png
+-rw-r--r--. 1 root root u:object_r:vendor_configs_file:s0   1351234 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m7/mv/etc/selinux/vendor_sepolicy.cil
+-rw-r--r--. 1 root root u:object_r:vendor_keylayout_file:s0     202 Jan  1  1970 /mnt/build/cos17_prep/work/v6_gate_m7/mv/usr/keylayout/sdm670-mtp-snd-card_Button_Jack.kl
+=== Verify HWC MD5 in mounted vendor ===
+HWC_MD5=f2c9a2bcafb2405dcca3508da7453a44
+=== Gate 3: secilc -m -M true -G -N -v -c 31 ===
+PLAT_POLICY_VERS=202604
+SECILC_OK policy=1791992 bytes
+=== Gate 4: property_info_checker ===
+PROPINFO_OK
+=== Gate 5: checkvintf --check-compat --kernel 5.10.225 ===
+CHECKVINTF_RC=0
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[INFO] Get modified time '/mnt/build/cos17_prep/work/v6_gate_m7/ap/apex-info-list.xml': NAME_NOT_FOUND
+COMPATIBLE
+=== Gate 6: check_perm_defs_gate.py ===
+PERM_SCAN files=222 unique_defs=35 parse_errors=0 orphans=0 duplicates=0
+PERM_DEFS_GATE_PASS
+=== ALL_M7_REPACK_GATES_DONE (6/6 PASS) ===
+Wed Dec 30 14:35:48 UTC 2026

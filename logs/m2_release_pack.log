@@ -1,0 +1,16 @@
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=en_US.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive:
+8 files, 4931965177 bytes (4704 MiB)
+
+Creating archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m2_rc/cos17_op46b1_v6_m2_rc_fastboot_f56.7z
+
+Add new data to archive: 8 files, 4931965177 bytes (4704 MiB)
+
+
+Files read from disk: 8
+Archive size: 4119413095 bytes (3929 MiB)
+Volumes: 3
+Everything is Ok

@@ -1,0 +1,18 @@
+=== repack system.img + vendor_v6.img ===
+SYSTEM_SIZE=4587298816 VENDOR_SIZE=264433664
+=== Gate 1: fsck.erofs 1.7.1 ===
+=== Gate 1b: fsck.erofs 1.9.4 ===
+=== mount for gates ===
+=== Gate 2: security.selinux xattr missing == 0 ===
+XATTR_TOTAL 17969 MISSING 0
+=== Gate 3: secilc -m -M true -G -N -v -c 31 ===
+PLAT_POLICY_VERS=202604
+SECILC_OK policy=1791968 bytes
+=== Gate 4: property_info_checker ===
+PROPINFO_RC=0 LINES=0
+=== Gate 5: checkvintf --check-compat --kernel 5.10.225 ===
+CHECKVINTF_RC=0
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[INFO] Get modified time '/mnt/build/cos17_prep/work/v6_gate/ap/apex-info-list.xml': OK
+COMPATIBLE
+REPACK_GATES_DONE

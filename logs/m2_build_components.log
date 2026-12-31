@@ -1,0 +1,21 @@
+== [1] building halshims.jar
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+halshims.jar: 14952 bytes; dex classes: AidlService$Log.class AidlService.class ChargerService.class CryptoEngShim$Params.class CryptoEngShim.class HalHost.class MiscService.class PanelFeatureService.class PerformanceService.class SendExtCamCmdService.class 
+== [2] building Op46b1MotorHelper.apk
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Op46b1MotorHelper.apk: 16791 bytes
+total 92
+drwxrwxr-x  2 azureuser azureuser  4096 Dec 28 17:31 .
+drwxrwxr-x 14 azureuser azureuser  4096 Dec 28 16:43 ..
+-rw-rw-r--  1 azureuser azureuser 14952 Dec 28 17:31 halshims.jar
+-rw-rw-r--  1 azureuser azureuser 16798 Dec 28 17:31 Op46b1DolbyService.apk
+-rw-rw-r--  1 azureuser azureuser 12709 Dec 28 17:31 Op46b1FrameworkOverlay.apk
+-rw-rw-r--  1 azureuser azureuser 16791 Dec 28 17:31 Op46b1MotorHelper.apk
+-rw-rw-r--  1 azureuser azureuser  8542 Dec 28 17:31 Op46b1TierOverlay.apk
+BUILD_COMPONENTS_V6_DONE

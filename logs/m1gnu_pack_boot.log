@@ -1,0 +1,67 @@
+=== gate 1: .o.cmd toolchain triple ===
+cmd_drivers/power/reset/msm-poweroff.o := clang -Wp,-MD,drivers/power/reset/.msm-poweroff.o.d -nostdinc -isystem /mnt/build/avium17/prebuilts/clang/host/linux-x86/clang-r596125/lib/clang/22/include -I
+EFFECTIVE_TRIPLE .sys.o.cmd => --target=aarch64-linux-gnu
+EFFECTIVE_TRIPLE .msm-poweroff.o.cmd => --target=aarch64-linux-gnu
+=== gate 2: vmlinux size ===
+-rwxrwxr-x 1 azureuser azureuser 683833576 Dec 28 17:44 /mnt/build/cos17_prep/v6/kernel_work/out/vmlinux
+vmlinux_bytes=683833576
+=== unpack boot_v5 ramdisk/cmdline baseline ===
+-rw-rw-r-- 1 azureuser azureuser  333826 Dec 28 17:32 /mnt/build/cos17_prep/v6/kernel_work/out/arch/arm64/boot/dts/qcom/sdm710-OP46B1.dtb
+-rw-rw-r-- 1 azureuser azureuser 1457206 Dec 28 17:46 /tmp/m1gnuboot/v5/ramdisk
+7a5a844f7e1fc5de0af6cb4c810b1ec5  /tmp/m1gnuboot/v5/dtb
+7a5a844f7e1fc5de0af6cb4c810b1ec5  /mnt/build/cos17_prep/v6/kernel_work/out/arch/arm64/boot/dts/qcom/sdm710-OP46B1.dtb
+=== gate 3: ramoops in new dtb & final boot dtb ===
+15097:		ramoops@b7e00000 {
+15098-			compatible = "ramoops";
+15099-			reg = <0x00 0xb7e00000 0x00 0x400000>;
+15100-			record-size = <0x40000>;
+15101-			console-size = <0x40000>;
+15102-			ftrace-size = <0x40000>;
+15103-			pmsg-size = <0x200000>;
+15104-		};
+=== verify: unpack final boot & dtc ramoops ===
+kernel_size: 22573957
+ramdisk size: 1457206
+os version: 17.0.0
+boot image header version: 2
+command line args: androidboot.configfs=true androidboot.console=0 androidboot.hardware=qcom androidboot.usbcontroller=a600000.dwc3 ehci-hcd.park=3 kpti=off loop.max_part=7 lpm_levels.sleep_disabled=1 msm_rtb.filter=0x237 printk.devkmsg=on service_locator.enable=1 androidboot.init_fatal_reboot_target=recovery androidboot.selinux=permissive
+additional command line args: 
+dtb size: 333826
+15097:		ramoops@b7e00000 {
+15098-			compatible = "ramoops";
+15099-			reg = <0x00 0xb7e00000 0x00 0x400000>;
+15100-			record-size = <0x40000>;
+15101-			console-size = <0x40000>;
+15102-			ftrace-size = <0x40000>;
+15103-			pmsg-size = <0x200000>;
+15104-		};
+FINAL_BOOT_DTB_HAS_RAMOOPS=yes
+=== gate 4: AVB digest match ===
+Image size:               67108864 bytes
+Original image size:      24375296 bytes
+      Partition Name:        boot
+      Digest:                37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e
+Algorithm:                SHA256_RSA4096
+Flags:                    3
+      Image Size:            24375296 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        boot
+      Digest:                37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e
+      Flags:                 0
+      Image Size:            81920 bytes
+      Hash Algorithm:        sha256
+      Partition Name:        dtbo
+      Digest:                a1075f0b3193fa0fd785c46e73be651a128236dd47f0cea678317aed105386c1
+      Flags:                 0
+boot_digest=37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e vbmeta_boot_digest=37befde000ed4bbc0517161f1415e67c80a5cc654acf98706b17b00c506b673e
+AVB_BOOT_VBMETA_MATCH=yes
+=== install outputs to stage6_v6_out/m1_gnu and images/ ===
+b67e93294b08fbb059b332b70409af96b61f98f8571d7e7028bbb8fd1a65f110  boot_m1_gnu.img
+28af5e3c8d1f0608854e28a587bd03bad671e06be1d885fe1030160e848889d3  vbmeta_m1_gnu.img
+total 23888
+drwxrwxr-x 2 azureuser azureuser     4096 Dec 28 17:46 .
+drwxr-xr-x 8 azureuser azureuser     4096 Dec 28 17:46 ..
+-rw-rw-r-- 1 azureuser azureuser 67108864 Dec 28 17:46 boot_m1_gnu.img
+-rw-rw-r-- 1 azureuser azureuser      166 Dec 28 17:46 SHA256SUMS.txt
+-rw-rw-r-- 1 azureuser azureuser    65536 Dec 28 17:46 vbmeta_m1_gnu.img
+KW_M1GNU_BOOT_DONE

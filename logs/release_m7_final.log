@@ -1,0 +1,77 @@
+=== Disk check before release ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda        503G  450G   28G  95% /mnt/build
+=== Verify boot_m5.img & vbmeta_m5.img SHA-256 ===
+=== img2simg system.img ===
+=== Copy images & platform-tools ===
+=== Ensure zero service.sh / early.sh in stage ===
+=== Generate GBK+CRLF 一键刷机.bat & README.txt (V6-M7-FINAL) ===
+[GBK+CRLF OK] 一键刷机.bat: 3851 bytes
+[GBK+CRLF OK] README.txt: 1962 bytes
+=== Validate 一键刷机.bat & README.txt safety ===
+BAT_README_SAFETY_CHECK_PASS
+=== Inner SHA256SUMS.txt ===
+=== Create 7z split archive (1400m/vol -> 3 vols) ===
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive:
+1 folder, 13 files, 5023185300 bytes (4791 MiB)
+
+Creating archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_final/cos17_op46b1_v6_m7_final_fastboot_f56.7z
+
+Add new data to archive: 1 folder, 13 files, 5023185300 bytes (4791 MiB)
+
+
+Files read from disk: 13
+Archive size: 4183387305 bytes (3990 MiB)
+Volumes: 3
+Everything is Ok
+=== 7z test archive ===
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive for archives:
+1 file, 1468006400 bytes (1400 MiB)
+
+Testing archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_final/cos17_op46b1_v6_m7_final_fastboot_f56.7z.001
+--
+Path = /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_final/cos17_op46b1_v6_m7_final_fastboot_f56.7z.001
+Type = Split
+Physical Size = 1468006400
+Volumes = 3
+Total Physical Size = 4183387305
+----
+Path = cos17_op46b1_v6_m7_final_fastboot_f56.7z
+Size = 4183387305
+--
+Path = cos17_op46b1_v6_m7_final_fastboot_f56.7z
+Type = 7z
+Physical Size = 4183387305
+Headers Size = 513
+Method = LZMA2:22 BCJ
+Solid = +
+Blocks = 4
+
+Everything is Ok
+
+Folders: 1
+Files: 13
+Size:       5023185300
+Compressed: 4183387305
+=== Outer SHA256SUMS.txt & cleanup staging ===
+total 4085364
+drwxr-xr-x  2 root      root            4096 Dec 30 14:45 .
+drwxr-xr-x 18 azureuser azureuser       4096 Dec 30 14:45 ..
+-rw-r--r--  1 root      root             333 Dec 30 14:45 SHA256SUMS.txt
+-rw-r--r--  1 root      root      1468006400 Dec 30 14:44 cos17_op46b1_v6_m7_final_fastboot_f56.7z.001
+-rw-r--r--  1 root      root      1468006400 Dec 30 14:42 cos17_op46b1_v6_m7_final_fastboot_f56.7z.002
+-rw-r--r--  1 root      root      1247374505 Dec 30 14:44 cos17_op46b1_v6_m7_final_fastboot_f56.7z.003
+d01d042fc6abd53bde55124757ff6dfc7be4301c6bc593d26a3a0d3c2ec2509b  cos17_op46b1_v6_m7_final_fastboot_f56.7z.001
+4b01d8e06096114e0f44fd4b1105ae5d857447524d5f61a65a8061a1649a93e1  cos17_op46b1_v6_m7_final_fastboot_f56.7z.002
+75e4c7f75fe6ec6b59976e6ead9f42df3a74f2e2883ad24819bfdfc41d897713  cos17_op46b1_v6_m7_final_fastboot_f56.7z.003
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda        503G  454G   24G  96% /mnt/build
+=== RELEASE_M7_FINAL_DONE ===

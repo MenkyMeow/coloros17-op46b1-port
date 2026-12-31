@@ -1,0 +1,118 @@
+=== Disk check before release ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc        503G  454G   24G  96% /mnt/build
+=== Verify boot_m5.img & vbmeta_m5.img SHA-256 ===
+BOOT_SHA=83ba3d1550b91221844df89ce7e3837701f7d50c30782fca92f61f0feb098b63
+VBMETA_SHA=29dc0228d54ea3ada404511338005995e76b2bd5216fe8ad948199fd8d66396c
+=== img2simg system.img ===
+=== Copy images & platform-tools ===
+[GBK+CRLF OK] 一键刷机.bat: 4069 bytes
+[GBK+CRLF OK] README.txt: 2451 bytes
+BAT_TEXT_AND_PAREN_CHECKS_PASS
+=== Inner SHA256SUMS.txt ===
+=== Record pre-archive file sizes & sha256 (including sparse system.img and bat) ===
+{
+  "system.img": {
+    "bytes": 4600051368,
+    "sha256": "98d350f4d38fea64822a2248b307f00e9f954b8a8da4f85202457d12c0cf55b9"
+  },
+  "vendor_v6.img": {
+    "bytes": 264302592,
+    "sha256": "f15eadf957cb4f322b20e12e467d747d0b89275c4b3a2664357ac11bd1e117af"
+  },
+  "odm_v6.img": {
+    "bytes": 13189120,
+    "sha256": "d339a3bd740e1d50874829054d58447c68583650da2ce906e2b4581a0504c935"
+  },
+  "boot_m5.img": {
+    "bytes": 67108864,
+    "sha256": "83ba3d1550b91221844df89ce7e3837701f7d50c30782fca92f61f0feb098b63"
+  },
+  "vbmeta_m5.img": {
+    "bytes": 65536,
+    "sha256": "29dc0228d54ea3ada404511338005995e76b2bd5216fe8ad948199fd8d66396c"
+  },
+  "recovery.img": {
+    "bytes": 67108864,
+    "sha256": "c7451a03916ec5b3738828110da658268d488ccdf6bb17592af2ef704bbc0893"
+  },
+  "\u4e00\u952e\u5237\u673a.bat": {
+    "bytes": 4069,
+    "sha256": "68559a23036fd1ffcc0ef7feab89cba1b7ad2872e0a3f34a120dbf109e62ac5f"
+  },
+  "README.txt": {
+    "bytes": 2451,
+    "sha256": "4328e8b62d8f68f1f62ab2ec7244cf7ad003f795c28d3e6c3fdf083b941b1dd6"
+  }
+}
+=== Create 7z split archive (1400m/vol -> 3 vols) ===
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive:
+1 folder, 13 files, 5023194199 bytes (4791 MiB)
+
+Creating archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_1_final/cos17_op46b1_v6_m7_1_final_fastboot_f56.7z
+
+Add new data to archive: 1 folder, 13 files, 5023194199 bytes (4791 MiB)
+
+
+Files read from disk: 13
+Archive size: 4183477922 bytes (3990 MiB)
+Volumes: 3
+Everything is Ok
+=== 7z test archive ===
+
+7-Zip 23.01 (x64) : Copyright (c) 1999-2023 Igor Pavlov : 2023-06-20
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024
+
+Scanning the drive for archives:
+1 file, 1468006400 bytes (1400 MiB)
+
+Testing archive: /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_1_final/cos17_op46b1_v6_m7_1_final_fastboot_f56.7z.001
+--
+Path = /mnt/build/cos17_prep/stage6_v6_out/release_v6_m7_1_final/cos17_op46b1_v6_m7_1_final_fastboot_f56.7z.001
+Type = Split
+Physical Size = 1468006400
+Volumes = 3
+Total Physical Size = 4183477922
+----
+Path = cos17_op46b1_v6_m7_1_final_fastboot_f56.7z
+Size = 4183477922
+--
+Path = cos17_op46b1_v6_m7_1_final_fastboot_f56.7z
+Type = 7z
+Physical Size = 4183477922
+Headers Size = 513
+Method = LZMA2:22 BCJ
+Solid = +
+Blocks = 4
+
+Everything is Ok
+
+Folders: 1
+Files: 13
+Size:       5023194199
+Compressed: 4183477922
+=== Outer SHA256SUMS.txt & cleanup staging ===
+{
+  "SHA256SUMS.txt": {
+    "bytes": 339,
+    "sha256": "b5d865c6b817aa8e4e925c13e4d4996aeb1527cdfcb53f2bd86b5ecaaf864e2b"
+  },
+  "cos17_op46b1_v6_m7_1_final_fastboot_f56.7z.001": {
+    "bytes": 1468006400,
+    "sha256": "d64408c0083f38ddb8de1f1b4f824706906640edfdb75448284dc9e87b8774ab"
+  },
+  "cos17_op46b1_v6_m7_1_final_fastboot_f56.7z.002": {
+    "bytes": 1468006400,
+    "sha256": "1f41e687300395281a8fd4c80e343a77eca4ca0420775df0e4e541b18194ff01"
+  },
+  "cos17_op46b1_v6_m7_1_final_fastboot_f56.7z.003": {
+    "bytes": 1247465122,
+    "sha256": "d4c4fe10a160175bde7d920c09f6d172d3ca57669a0331ee1865219428c51e5e"
+  }
+}
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdc        503G  458G   20G  96% /mnt/build
+=== RELEASE_M7_1_DONE ===

@@ -1,0 +1,68 @@
+=== REPACK START 2026-12-29T08:33:32+00:00 ===
+=== repack system.img + vendor_v6.img ===
+SYSTEM_SIZE=4589334528 VENDOR_SIZE=264437760
+=== Gate 1: fsck.erofs 1.7.1 ===
+=== Gate 1b: fsck.erofs 1.9.4 ===
+=== mount for gates ===
+=== Gate 2: security.selinux xattr missing == 0 ===
+XATTR_TOTAL 17983 MISSING 0
+=== Gate 3: secilc -m -M true -G -N -v -c 31 ===
+PLAT_POLICY_VERS=202604
+SECILC_OK policy=1791968 bytes
+=== Gate 4: property_info_checker ===
+PROPINFO_RC=0 LINES=0
+=== Gate 5: checkvintf --check-compat --kernel 5.10.225 ===
+CHECKVINTF_RC=0
+[INFO] Sysprop apex.all.ready is missing, default to ''
+[INFO] Get modified time '/mnt/build/cos17_prep/work/v6_gate/ap/apex-info-list.xml': OK
+COMPATIBLE
+REPACK_GATES_DONE
+=== SIZE GATE ===
+PASS system.img 4589334528 <= 5050000000
+PASS vendor_v6.img 264437760 <= 1996488704
+PASS odm_v6.img 13189120 <= 268435456
+PASS boot_v6.img 67108864 <= 67108864
+PASS vbmeta_v6.img 65536 <= 65536
+=== HWC COMPOSER MD5 ===
+f2c9a2bcafb2405dcca3508da7453a44  /mnt/build/cos17_prep/v6/ven_root/bin/hw/vendor.qti.hardware.display.composer-service
+PASS HWC_MD5
+=== REDLINE PROPS ===
+PASS gadget_hal=1
+PASS debug_adb
+PASS skiavk
+PASS anim_level=3
+PASS gaussblur_level=3
+PASS dpi=480
+PASS market_name
+PASS system_ext_model
+PASS no_ColorX_vk
+PASS no_traced_vsock
+PASS no_light_animator
+PASS no_low_ram
+=== M3 NEW MEDIA & HARDWARE CHECKS ===
+PASS media_codecs.xml
+PASS media_codecs_performance.xml
+PASS wpa_no_dd
+=== PRESERVED & M3 COMPONENTS ===
+KEEP_OK system_ext/app/Athena/Athena.apk
+KEEP_OK my_stock/app/MCS/MCS.apk
+KEEP_OK my_stock/app/PhoneManagerLite/PhoneManagerLite.apk
+KEEP_OK my_stock/app/TasWallet/TasWallet.apk
+KEEP_OK my_stock/priv-app/HeyTapSpeechAssist/HeyTapSpeechAssist.apk
+KEEP_OK system_ext/app/Stk/Stk.apk
+KEEP_OK system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+KEEP_OK product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk
+KEEP_OK my_product/overlay/Op46b1DisplayRRO.apk
+KEEP_OK system_ext/priv-app/Op46b1VpnHotspot/Op46b1VpnHotspot.apk
+KEEP_OK system_ext/op46b1_port/vpnhotspot.sh
+KEEP_OK system_ext/op46b1_port/halshims.jar
+KEEP_OK system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk
+KEEP_OK product/etc/init/zz_op46b1_port.rc
+KEEP_OK product/etc/init/zz_op46b1_tune.rc
+=== AVB CHECK ===
+boot_digest=fb584f234e6097b1e44711f61d54f56514cfa97d904e4e52c38c313b6861a879 vbmeta_boot_digest=fb584f234e6097b1e44711f61d54f56514cfa97d904e4e52c38c313b6861a879
+PASS AVB_MATCH
+=== switch_to_v6_final.sh syntax check ===
+PASS switch_to_v6_final.sh syntax
+V6_M3_FINAL_CHECKS_DONE
+=== ALL_USERSPACE_GATES_PASS 2026-12-29T08:45:36+00:00 ===
