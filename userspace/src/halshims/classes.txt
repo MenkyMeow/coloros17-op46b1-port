@@ -1,0 +1,11 @@
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/CryptoEngShim$Params.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/ChargerService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/CryptoEngShim.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/AidlService$Log.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/OplusNfcService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/PerformanceService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/AidlService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/MiscService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/PanelFeatureService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/SendExtCamCmdService.class
+/mnt/build/cos17_prep/v6/src/halshims/classes/op46b1/hal/HalHost.class

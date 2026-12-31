@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">VPN Hotspot</string>
+    <string name="tile_label">VPN Hotspot</string>
+    <string name="tile_on">Sharing VPN</string>
+    <string name="tile_off">Off</string>
+</resources>

@@ -1,0 +1,5 @@
+1123ecc4c322277fdab638b6f7d3f5d3b7c6bf1a45edc080b49877332dca9b6d  /mnt/build/cos17_prep/stage6_v6_out/images/system.img
+a30d2b472ccda44b0701dd9faffd537504707f093e8e15194a29d78714267800  /mnt/build/cos17_prep/stage6_v6_out/images/vendor_v6.img
+3886f29be4ff63554d86d50e83cdcf9b0e12d3b6744e01b7b1f27a845f56c79d  /mnt/build/cos17_prep/stage6_v6_out/images/odm_v6.img
+b67e93294b08fbb059b332b70409af96b61f98f8571d7e7028bbb8fd1a65f110  /mnt/build/cos17_prep/stage6_v6_out/images/boot_v6.img
+28af5e3c8d1f0608854e28a587bd03bad671e06be1d885fe1030160e848889d3  /mnt/build/cos17_prep/stage6_v6_out/images/vbmeta_v6.img

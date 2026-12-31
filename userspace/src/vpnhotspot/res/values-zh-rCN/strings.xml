@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">热点共享VPN</string>
+    <string name="tile_label">热点共享VPN</string>
+    <string name="tile_on">已开启</string>
+    <string name="tile_off">已关闭</string>
+</resources>

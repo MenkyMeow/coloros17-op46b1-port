@@ -1,0 +1,4 @@
+/mnt/build/cos17_prep/v6/src/vpnhotspot/classes/com/op46b1/vpnhotspot/R$drawable.class
+/mnt/build/cos17_prep/v6/src/vpnhotspot/classes/com/op46b1/vpnhotspot/R$string.class
+/mnt/build/cos17_prep/v6/src/vpnhotspot/classes/com/op46b1/vpnhotspot/VpnHotspotTileService.class
+/mnt/build/cos17_prep/v6/src/vpnhotspot/classes/com/op46b1/vpnhotspot/R.class

@@ -1,0 +1,95 @@
+{
+  "system_img": {
+    "path": "/mnt/build/cos17_prep/stage6_v6_out/images/system.img",
+    "bytes": 4587311104,
+    "sha256": "1123ecc4c322277fdab638b6f7d3f5d3b7c6bf1a45edc080b49877332dca9b6d"
+  },
+  "vendor_v6_img": {
+    "path": "/mnt/build/cos17_prep/stage6_v6_out/images/vendor_v6.img",
+    "bytes": 264433664,
+    "sha256": "a30d2b472ccda44b0701dd9faffd537504707f093e8e15194a29d78714267800"
+  },
+  "odm_v6_img": {
+    "path": "/mnt/build/cos17_prep/stage6_v6_out/images/odm_v6.img",
+    "bytes": 13201408,
+    "sha256": "3886f29be4ff63554d86d50e83cdcf9b0e12d3b6744e01b7b1f27a845f56c79d"
+  },
+  "boot_v6_img": {
+    "path": "/mnt/build/cos17_prep/stage6_v6_out/images/boot_v6.img",
+    "bytes": 67108864,
+    "sha256": "b67e93294b08fbb059b332b70409af96b61f98f8571d7e7028bbb8fd1a65f110"
+  },
+  "vbmeta_v6_img": {
+    "path": "/mnt/build/cos17_prep/stage6_v6_out/images/vbmeta_v6.img",
+    "bytes": 65536,
+    "sha256": "28af5e3c8d1f0608854e28a587bd03bad671e06be1d885fe1030160e848889d3"
+  },
+  "chunk_bytes": 33554432,
+  "total_chunks": 137,
+  "packages": [
+    {
+      "name": "cos17_op46b1_stage6_v6_part1_system_a.zip",
+      "bytes": 1543522668,
+      "sha256": "0279b86da75e498bc3c7fd96fcede7f159940e99791c928774c448c6e3fd243a",
+      "chunks": "000..045"
+    },
+    {
+      "name": "cos17_op46b1_stage6_v6_part2_system_b.zip",
+      "bytes": 1543522705,
+      "sha256": "03c80168a44df6941c7256139141c82f20739ace3fa5feddbe73053793e88b3f",
+      "chunks": "046..091"
+    },
+    {
+      "name": "cos17_op46b1_stage6_v6_part3_system_c.zip",
+      "bytes": 1500321964,
+      "sha256": "1c62e3ace17acba831466db0766b44bab506f8646d10abb842e8655b0987c51b",
+      "chunks": "092..136"
+    },
+    {
+      "name": "cos17_op46b1_stage6_v6_vendor_boot_vbmeta.zip",
+      "bytes": 344810311,
+      "sha256": "ee5d021d7c377dbbe9234cec4ec52a4fb0a6a3744379d05efea055041a5262c4"
+    },
+    {
+      "name": "cos17_op46b1_stage6_v6_extras_root_fastboot.zip",
+      "bytes": 82597457,
+      "sha256": "910659403ad71fc3e586ac14bbc3a10e405a341cd257bd223c2faf573099f42e"
+    }
+  ],
+  "gofile": {
+    "server": "store-eu-par-9",
+    "downloadPage": "https://gofile.io/d/YX3nMSDK",
+    "files": [
+      {
+        "file": "cos17_op46b1_stage6_v6_part1_system_a.zip",
+        "ok": true,
+        "size": 1543522668,
+        "sha256": "0279b86da75e498bc3c7fd96fcede7f159940e99791c928774c448c6e3fd243a"
+      },
+      {
+        "file": "cos17_op46b1_stage6_v6_part2_system_b.zip",
+        "ok": true,
+        "size": 1543522705,
+        "sha256": "03c80168a44df6941c7256139141c82f20739ace3fa5feddbe73053793e88b3f"
+      },
+      {
+        "file": "cos17_op46b1_stage6_v6_part3_system_c.zip",
+        "ok": true,
+        "size": 1500321964,
+        "sha256": "1c62e3ace17acba831466db0766b44bab506f8646d10abb842e8655b0987c51b"
+      },
+      {
+        "file": "cos17_op46b1_stage6_v6_vendor_boot_vbmeta.zip",
+        "ok": true,
+        "size": 344810311,
+        "sha256": "ee5d021d7c377dbbe9234cec4ec52a4fb0a6a3744379d05efea055041a5262c4"
+      },
+      {
+        "file": "cos17_op46b1_stage6_v6_extras_root_fastboot.zip",
+        "ok": true,
+        "size": 82597457,
+        "sha256": "910659403ad71fc3e586ac14bbc3a10e405a341cd257bd223c2faf573099f42e"
+      }
+    ]
+  }
+}

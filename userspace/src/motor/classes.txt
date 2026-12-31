@@ -1,0 +1,8 @@
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$1.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$4.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$5.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$1$1.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$3.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/BootReceiver.class
+/mnt/build/cos17_prep/v6/src/motor/classes/com/op46b1/motor/MotorService$2.class

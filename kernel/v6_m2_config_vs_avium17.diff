@@ -1,0 +1,21 @@
+--- /mnt/build/avium17/out/target/product/OP46B1/obj/KERNEL_OBJ/.config	2026-12-26 07:15:23.062581187 +0000
++++ /mnt/build/cos17_prep/work/m1gnu.config.bak	2026-12-28 17:25:52.400102599 +0000
+@@ -1264,7 +1264,7 @@
+ # CONFIG_NET_SCH_CHOKE is not set
+ # CONFIG_NET_SCH_QFQ is not set
+ # CONFIG_NET_SCH_CODEL is not set
+-# CONFIG_NET_SCH_FQ_CODEL is not set
++CONFIG_NET_SCH_FQ_CODEL=y
+ # CONFIG_NET_SCH_CAKE is not set
+ CONFIG_NET_SCH_FQ=y
+ # CONFIG_NET_SCH_HHF is not set
+@@ -1320,7 +1320,8 @@
+ # CONFIG_DNS_RESOLVER is not set
+ # CONFIG_BATMAN_ADV is not set
+ # CONFIG_OPENVSWITCH is not set
+-# CONFIG_VSOCKETS is not set
++CONFIG_VSOCKETS=y
++CONFIG_VSOCKETS_DIAG=y
+ # CONFIG_NETLINK_DIAG is not set
+ # CONFIG_MPLS is not set
+ # CONFIG_NET_NSH is not set

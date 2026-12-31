@@ -1,0 +1,34 @@
+{
+  "system.img": {
+    "bytes": 4600051368,
+    "sha256": "98d350f4d38fea64822a2248b307f00e9f954b8a8da4f85202457d12c0cf55b9"
+  },
+  "vendor_v6.img": {
+    "bytes": 264302592,
+    "sha256": "f15eadf957cb4f322b20e12e467d747d0b89275c4b3a2664357ac11bd1e117af"
+  },
+  "odm_v6.img": {
+    "bytes": 13189120,
+    "sha256": "d339a3bd740e1d50874829054d58447c68583650da2ce906e2b4581a0504c935"
+  },
+  "boot_m5.img": {
+    "bytes": 67108864,
+    "sha256": "83ba3d1550b91221844df89ce7e3837701f7d50c30782fca92f61f0feb098b63"
+  },
+  "vbmeta_m5.img": {
+    "bytes": 65536,
+    "sha256": "29dc0228d54ea3ada404511338005995e76b2bd5216fe8ad948199fd8d66396c"
+  },
+  "recovery.img": {
+    "bytes": 67108864,
+    "sha256": "c7451a03916ec5b3738828110da658268d488ccdf6bb17592af2ef704bbc0893"
+  },
+  "\u4e00\u952e\u5237\u673a.bat": {
+    "bytes": 4069,
+    "sha256": "68559a23036fd1ffcc0ef7feab89cba1b7ad2872e0a3f34a120dbf109e62ac5f"
+  },
+  "README.txt": {
+    "bytes": 2451,
+    "sha256": "4328e8b62d8f68f1f62ab2ec7244cf7ad003f795c28d3e6c3fdf083b941b1dd6"
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- OP46B1 V6-M6-RC: Hide Pocket Mistouch Prevention (no top-bezel prox sensor layout) -->
+    <component-override package="com.android.systemui">
+        <component class="com.oplus.systemui.preventmode.KeyguardPreventModeSettingActivity" enabled="false" />
+    </component-override>
+
+    <!-- OP46B1 V6-M6-RC (D2): Keep com.oplus.ota enabled so About Phone shows ColorOS 17 logo banner,
+         but disable all background receivers & services so zero OTA polling/downloads/nags occur. -->
+    <component-override package="com.oplus.ota">
+        <component class="com.oplus.ota.strategy.StrategyReceiver" enabled="false" />
+        <component class="com.oplus.ota.strategy.UpgradeInviteReceiver" enabled="false" />
+        <component class="com.oplus.ota.receiver.OtaNotificationReceiver" enabled="false" />
+        <component class="com.heytap.usercenter.accountsdk.utils.app.UserCenterOperateReceiver" enabled="false" />
+        <component class="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver" enabled="false" />
+        <component class="com.oplus.ota.service.OTAService" enabled="false" />
+        <component class="com.oplus.ota.amapi.OtaAmapiNotificationReceiverService" enabled="false" />
+        <component class="com.oplus.ota.push.OtaPushService" enabled="false" />
+        <component class="com.oplus.ota.download.AutoDownloadJobService" enabled="false" />
+        <component class="com.oplus.ota.strategy.ConnectivityJobService" enabled="false" />
+        <component class="com.oplus.ota.compatibility.CompatibilityService" enabled="false" />
+        <component class="com.oplus.ota.enterprise.EnterpriseOTAService" enabled="false" />
+        <component class="com.oplus.ota.enterprise.download.EnterpriseDownloadService" enabled="false" />
+        <component class="com.oplus.ota.enterprise.EnterpriseJobService" enabled="false" />
+        <component class="com.oplus.ota.backuprestore.OtaBRPluginService" enabled="false" />
+        <component class="com.oplus.drs.core.component.DrsChannelService" enabled="false" />
+        <component class="com.oplus.drs.core.schduler.UploadJobService" enabled="false" />
+        <component class="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery" enabled="false" />
+        <component class="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService" enabled="false" />
+    </component-override>
+</config>

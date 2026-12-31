@@ -1,0 +1,17 @@
+ M arch/arm64/boot/dts/qcom/sdm710-OP46B1.dts
+ M arch/arm64/configs/vendor/oplus/OP46B1.config
+ M drivers/Kconfig
+ M drivers/Makefile
+ M drivers/power/reset/msm-poweroff.c
+ M fs/exec.c
+ M fs/open.c
+ M fs/proc/version.c
+ M fs/stat.c
+ M include/linux/utsname.h
+ M kernel/reboot.c
+ M kernel/sys.c
+ M kernel/utsname_sysctl.c
+?? KernelSU/
+?? drivers/kernelsu
+?? fs/sus_su.c
+?? include/linux/sus_su.h

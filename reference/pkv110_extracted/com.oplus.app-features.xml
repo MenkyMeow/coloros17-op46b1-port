@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.android.settings.light_func"/>
+	<app_feature name="com.oplus.wallpapers.LIGHT_WEIGHT_OS_FUNC"/>
+	<app_feature name="com.android.wallpaper.livepicker.LIGHT_WEIGHT_OS_FUNC"/>
+	<app_feature name="com.oplus.mediaturbo.service"/>
+	<app_feature name="com.android.incallui.share_screen_and_touch_cmd_support" args="boolean:true"/>
+	<app_feature name="com.oplus.battery.whitelist_vowifi" args="boolean:true"/>
+	<app_feature name="os.contacts.insertcontacts.qrcode.disable"/>
+	<app_feature name="os.contacts.insertcontacts.businesscard.disable"/>
+	<app_feature name="os.mms.message.type.aim.disable"/>
+	<app_feature name="com.oplus.systemui.not_show_guide_dialog"/>
+	<app_feature name="os.graphic.gallery.photolistview.timeline_page_multi_view_switch" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.photoeditor.eliminate_pen" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.supertextv1.ocr" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.supertextv1.convert_doc" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.photoeditor.blurring" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.photolistview.map_page" args="boolean:false"/>
+	<app_feature name="os.graphic.gallery.supertextv2" args="boolean:false"/>
+	<app_feature name="com.oplus.feature.hq_doc_scan_enable" args="boolean:true"/>
+	<app_feature name="com.oplus.mediaturbo.tencent_video_enduring" args="boolean:true"/>
+	<app_feature name="com.android.launcher.light_animator"/>
+	<app_feature name="os.tool.onetrace.liteos.thermal.ostats" args="boolean:true"/>
+	<app_feature name="os.tool.onetrace.liteos.performance.ottrace" args="boolean:true"/>
+	<app_feature name="os.tool.onetrace.liteos.performance.ood" args="boolean:true"/>
+	<app_feature name="os.tool.onetrace.liteos.thermal.metric" args="boolean:true"/>
+	<app_feature name="os.tool.onetrace.liteos.thermal.detect" args="boolean:true"/>
+	<app_feature name="oplus.osense.appmng.max_expected_bg" args="String:6-8|8-8|12-16|16-18|24-18"/>
+	<app_feature name="com.oplus.smartsidebar.default.off"/>
+	<app_feature name="com.android.launcher.SWIPE_UP_OVERLAY_ENABLE_FIRST" args="boolean:true"/>
+	<app_feature name="com.android.settings.network_access_permission"/>
+	<app_feature name="com.android.launcher.bottom_search_box_enable" args="boolean:true"/>
+	<app_feature name="com.android.launcher.minimum_memory_support" args="boolean:true"/>
+	<app_feature name="com.android.systemui.kg_light_os_level" args="int:2"/>
+	<app_feature name="com.android.launcher.OTA_OVERLAY_SETTING_OPEN" args="boolean:true"/>
+	<app_feature name="com.software.radio.nhs_module_crop_bitmask" args="String:bsp:0,call:0,data:0,gnss:0,olk:1,reg:0,olog:1,pwr:1,rf:0,satellite:1,signalMap:1,sim:0,virtualcomm:1,networkless:1"/>
+	<app_feature name="com.android.systemui.disable_clock_crop_mix_color" args="boolean:true"/>
+	<app_feature name="com.oplus.screenrecorder.default.close.touch" args="boolean:true"/>
+</extend_features>
+<!-- Timestamp 2025-05-07T21:31:33 #fa2f9637-78d3-48ff-b84e-e4cccce129ed -->

@@ -1,0 +1,84 @@
+{
+  "backups": [
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/etc/selinux/system_ext_sepolicy.cil",
+    "/mnt/build/cos17_prep/v6/ven_root/etc/selinux/vendor_sepolicy.cil",
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk",
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/etc/selinux/system_ext_file_contexts",
+    "/mnt/build/cos17_prep/v6/ven_root/etc/selinux/vendor_file_contexts",
+    "/mnt/build/cos17_prep/v6/sys_root/my_product/build.prop",
+    "/mnt/build/cos17_prep/v6/sys_root/system/build.prop",
+    "/mnt/build/cos17_prep/v6/sys_root/product/etc/build.prop",
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/etc/init/init.op46b1_port.rc",
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/etc/sysconfig/op46b1_component_overrides.xml"
+  ],
+  "replaced": {
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/op46b1_port/halshims.jar": {
+      "bytes": 32070,
+      "sha256": "7fef157e09ad939dbf68c0ff6ae21d3e72c19c79d525cabda17be913ec4bf8cd",
+      "ctx": "u:object_r:system_file:s0",
+      "mode": "0o644"
+    },
+    "/mnt/build/cos17_prep/v6/ven_root/lib64/nfc_nci_nxp_snxxx.so": {
+      "bytes": 346720,
+      "sha256": "2272b627618107784c2227e474f6a87b89f037050e442f839215d757d94e79ce",
+      "ctx": "u:object_r:vendor_file:s0",
+      "mode": "0o644"
+    },
+    "/mnt/build/cos17_prep/v6/sys_root/my_product/etc/extension/config_product_com.android.providers.settings.xml": {
+      "bytes": 1440,
+      "sha256": "27e9aeafd87ff376ff536852e902dbf04a4968bbaf3c7a42743240b48e82e001",
+      "ctx": "u:object_r:system_file:s0",
+      "mode": "0o644"
+    },
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/etc/selinux/system_ext_sepolicy.cil": {
+      "bytes": 1767933,
+      "sha256": "a27fb18f12b92e4b6556b85b4a37ea06e809ea59ea37073941ae544d208b1b0d",
+      "ctx": "u:object_r:system_file:s0",
+      "mode": "0o644"
+    },
+    "/mnt/build/cos17_prep/v6/ven_root/etc/selinux/vendor_sepolicy.cil": {
+      "bytes": 1375440,
+      "sha256": "5eefc0220bd81ed36c20c48b9608fb102c88021f90e286e655707d44c9ed4470",
+      "ctx": "u:object_r:vendor_configs_file:s0",
+      "mode": "0o644"
+    },
+    "/mnt/build/cos17_prep/v6/sys_root/system_ext/priv-app/Op46b1MotorHelper/Op46b1MotorHelper.apk": {
+      "bytes": 24990,
+      "sha256": "a6a98d764af07e13d055db05ae2be3ee3283b732628262693a12e43b369e9320",
+      "ctx": "u:object_r:system_file:s0",
+      "signed_with": "<REDACTED_KEY_FILE>",
+      "zipalign": "PASS"
+    }
+  },
+  "build_prop_edits": [
+    "/mnt/build/cos17_prep/v6/sys_root/my_product/build.prop",
+    "/mnt/build/cos17_prep/v6/sys_root/system/build.prop",
+    "/mnt/build/cos17_prep/v6/sys_root/product/etc/build.prop"
+  ],
+  "rc_notes": [],
+  "redlines": {
+    "vendor.usb.use_gadget_hal=1": true,
+    "ram_rom_size_props_absent": true,
+    "render_or_dpi_lines_sample": [
+      "ro.sf.lcd_density=480",
+      "ro.density.screenzoom.fdh=420,380,480,510,540",
+      "ro.oplus.density.fhd_default=480",
+      "ro.sf.lcd_density=480",
+      "ro.density.screenzoom.fdh=420,380,480,510,540",
+      "ro.sf.lcd_density=420",
+      "ro.sf.lcd_density=480",
+      "ro.sf.lcd_density=480",
+      "debug.hwui.renderer=skiavk"
+    ],
+    "hwc_md5_ven_root": "f2c9a2bcafb2405dcca3508da7453a44"
+  },
+  "build_prop_global_swept_extra": [
+    "/mnt/build/cos17_prep/v6/sys_root/product/etc/build.prop"
+  ],
+  "rc_removed_fake_writes": [
+    "    write /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm 0",
+    "    write /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fingerprint_hbm 0"
+  ],
+  "precompiled_note": "odm_root_m7 precompiled_sepolicy left untouched (same as M7); system_ext_sepolicy.cil sha changed vs backup so init hash check mismatches precompiled and recompiles from updated CILs at boot",
+  "system_ext_cil_changed_vs_backup": true
+}
